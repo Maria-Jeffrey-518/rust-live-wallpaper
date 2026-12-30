@@ -7,8 +7,17 @@ An ultra-lightweight (~155 KB binary, ~40 MB RAM), zero-external-DLL live video 
 - **Hardware-accelerated playback:** Uses `IMFMediaEngine` + `ID3D11Device` + `IDXGISwapChain1` + `IMFDXGIDeviceManager` in frame-server mode, muted and looping seamlessly.
 - **Desktop integration:** Attaches behind desktop icons via `Progman` (`0x052C`) / `WorkerW` with a Windows 11 24H2+ fallback.
 - **Control window:** Drag-and-drop or browse for `.mp4`, `.mkv`, or `.mov` files, save config to `%APPDATA%\RustLiveWallpaper\config.txt`, and toggle Windows startup.
-- **Smart auto-pause:** Pauses automatically when covered by a maximized/fullscreen window or on battery power.
+- **Smart auto-pause:** Pauses automatically when covered by a maximized/fullscreen window. See **Releases** below to choose between battery-pause (`v0.1.0`) or always-play on battery (`v0.1.1`).
 - **System tray:** Closing the window hides it to the tray; double-click to reopen, or right-click for *Open Settings*, *Pause / Resume*, and *Exit*.
+
+## Which Release Should I Download?
+
+Pick whichever build fits your setup from the **Releases** section on the right:
+
+| Release | Battery Behavior | Fullscreen / Maximized Auto-Pause | Best For |
+| :--- | :--- | :--- | :--- |
+| **`v0.1.1`** *(Latest)* | **Keeps playing** on battery | Yes | Users who want the wallpaper running even when unplugged |
+| **`v0.1.0`** | **Auto-pauses** on battery | Yes | Laptop users who want maximum battery savings |
 
 ## Measured Footprint (Idle / Backgrounded)
 - **Binary size:** ~155 KB (`cargo build --release` with `lto = true`, `opt-level = "z"`, `strip = true`)
